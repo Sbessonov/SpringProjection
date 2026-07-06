@@ -12,7 +12,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     Page<EmployeeProjection> findByDepartmentId(Long departmentId, Pageable pageable);
     Page<EmployeeShortInfoProjection> findShortProjectionsById(Long departmentId, Pageable pageable);
 
-    EmployeeProjection findProjectionById(Long departmentId);
+    EmployeeProjection findProjectionById(Long id);
     EmployeeShortInfoProjection findShortProjectionById(Long id);
 
 

@@ -4,49 +4,61 @@ import com.example.SpringProjection.entity.Employee;
 import com.example.SpringProjection.projection.EmployeeProjection;
 import com.example.SpringProjection.projection.EmployeeShortInfoProjection;
 import com.example.SpringProjection.repository.EmployeeRepository;
+import com.example.SpringProjection.service.department.DepartmentService;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class EmployeeServiceImpl implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
+    private final DepartmentService departmentService;
 
 
     @Override
-    public Employee getEmployeeCommonInfo(Long id) {
-        return employeeRepository.findById(id).orElseThrow();
+    @Transactional(readOnly = true)
+    public Employee getEmployee(Long id) {
+        return employeeRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Employee not found"));
     }
 
     @Override
+    @Transactional(readOnly = true)
     public EmployeeProjection getEmployeeProjectionInfo(Long id) {
         return employeeRepository.findProjectionById(id);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public EmployeeShortInfoProjection getEmployeeShortProjectionInfo(Long id) {
         return employeeRepository.findShortProjectionById(id);
     }
 
     @Override
-    public Long createEmployee(Employee employee) {
-        return employeeRepository.save(employee).getId();
+    @Transactional
+    public Employee create(Employee employee) {
+        return employeeRepository.save(employee);
     }
 
     @Override
-    public void deleteEmployee(Long id) {
+    @Transactional
+    public void delete(Long id) {
         if (employeeRepository.existsById(id)) {
             employeeRepository.deleteById(id);
         }
     }
 
     @Override
-    public void updateEmployee(Employee employee) {
-        Employee employeeFromDb = employeeRepository.findById(employee.getId()).orElseThrow();
-        employeeFromDb.setFirstName(employee.getFirstName());
-        employeeFromDb.setLastName(employee.getLastName());
-        employeeFromDb.setPosition(employee.getPosition());
-        employeeFromDb.setDepartmentId(employee.getDepartmentId());
+    @Transactional
+    public Employee update(Long id, Employee employee) {
+        if (!employeeRepository.existsById(id)) {
+            throw new EntityNotFoundException("Employee not found");
+        }
+        departmentService.getDepartment(employee.getDepartment().getId());
+
+
+        return employeeRepository.save(employee);
     }
 }

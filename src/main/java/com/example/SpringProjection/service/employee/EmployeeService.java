@@ -6,15 +6,17 @@ import com.example.SpringProjection.projection.EmployeeShortInfoProjection;
 
 public interface EmployeeService {
 
-    Employee getEmployeeCommonInfo(Long id);
-
     EmployeeProjection getEmployeeProjectionInfo(Long id);
 
     EmployeeShortInfoProjection getEmployeeShortProjectionInfo(Long id);
 
-    Long createEmployee(Employee employee);
+    Employee getEmployee(Long id);
 
-    void deleteEmployee(Long id);
+    Employee create(Employee employee);
 
-    void updateEmployee(Employee employee);
+    Employee update(Long id, Employee employee);
+
+    void delete(Long id);
+
+
 }

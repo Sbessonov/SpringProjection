@@ -24,9 +24,6 @@ public class Employee {
     private String lastName;
     private String position;
     private BigDecimal salary;
-    @Column(name = "department_id")
-    private Long departmentId;
-
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
